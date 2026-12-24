@@ -1709,6 +1709,7 @@ VIEWS.settings = (v, tab) => {
         row('ReplayGain', 'Iguala el volumen entre canciones usando las etiquetas del archivo', segL([['off', 'No'], ['track', 'Pista'], ['album', 'Álbum']], settings.rg, (x) => set('rg', x))),
         row('Limitador anti-saturación', null, toggle('limiter', (x) => engine.setLimiter(x)))),
       group('Transiciones',
+        row('Automix (DJ)', `Iguala el tempo y mezcla solo durante ${settings.djFade} s. Mientras esté activado, ignora los ajustes de crossfade de abajo.`, toggle('automix', (x) => { if (x) set('autoRadio', true); render(true); })),
         row('Crossfade', 'Mezcla el final de una canción con el inicio de la siguiente (0 = desactivado)', range('crossfade', 0, 12, 0.5, ' s')),
         row('Crossfade inteligente', 'No mezcla pistas consecutivas del mismo álbum (respeta discos en vivo y conceptuales)', toggle('smartCrossfade')),
         row('Reproducción sin pausas (gapless)', 'Precarga la siguiente canción para que no haya silencios', toggle('gapless')),
